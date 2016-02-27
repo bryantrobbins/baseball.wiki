@@ -1,5 +1,5 @@
 Logical Components:
-[[docs/img/Architecture-Logical.png]]
+[[https://github.com/bryantrobbins/baseball/blob/master/docs/img/Architecture-Logical.png]]
 
 Physical (Implemented) Components:
-[[docs/img/Architecture-Physical.png]]
+[[https://github.com/bryantrobbins/baseball/blob/master/docs/img/Architecture-Physical.png]]
