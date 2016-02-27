@@ -16,5 +16,5 @@ Physical (Implemented) Components:
 In terms of physical components corresponding to the logical components above:
 * The Website will be hosted on Amazon Web Services, and take advantage of the services offered there.
 * The UI, API, and Worker components will be served as EC2 Container Service (ECS) containers.
-* AWS S3 will be used for File Storage.
-* AWS DynamoDB will be used for Metadata Storage.
+* An AWS S3 bucket will be used for File Storage.
+* An AWS DynamoDB table will be used for Metadata Storage.
