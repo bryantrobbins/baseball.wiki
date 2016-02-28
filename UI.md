@@ -1,0 +1,1 @@
+[[https://github.com/bryantrobbins/baseball/blob/master/docs/img/mockup-1.jpg]]
