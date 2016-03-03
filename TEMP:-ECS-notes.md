@@ -9,3 +9,5 @@ I have a CloudFormation script which currently creates three things:
 
 My current problem is that the instance created by the autoscaling group is not able to join the ECS Cluster. I see all items (the repository, cluster, and instance) created successfully in the AWS console.
 
+Packer does support pushing Docker images to ECR:
+https://www.packer.io/docs/builders/docker.html
