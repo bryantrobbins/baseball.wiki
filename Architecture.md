@@ -25,7 +25,7 @@ Worker flow (polling in a loop):
 
 Available job steps:
 * Select data source
-* Group data source columns
+* Aggregate data source rows (by column)
 * Filter data source rows
-* Define new columns
+* Define new column
 * Configure leaderboard (output column, sort direction)
