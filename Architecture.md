@@ -1,20 +1,31 @@
-Logical Components:
+(Updated Jan 2017 to simplify for Alpha release)
 
-[[https://github.com/bryantrobbins/baseball/blob/master/docs/img/Architecture-Logical.png]]
+There are three high-level components:
+* UI - Javascript/HTML/CSS static website that the user uses to construct jobs, submit "jobs" and see job results.
+* API - functions used by the API and served through the AWS API Gateway. Can be implemented in AWS Lambda functions.
+* Worker - an always-on backend component which processes jobs from a queue and saves their artifacts
 
-In terms of logical components, the website will have:
-* A UI component, for defining and submitting analysis.
-* An API component, for receiving the UI's submissions.
-* An Isolated Worker component, which knows how to do the work of a single submission and return files and metadata upon completion.
-* A Metadata Storage component, for keeping track of submitted jobs and their status.
-* A File Storage component, for serving files back to the user.
+Limitations of alpha release:
+* Only single output format "Leaderboard" supported, with 100 max rows of output
+* Only single data set allowed per job (no joins supported)
+* Only 1 custom column per job
+* All job artifacts are public, and expire after 30 minutes
 
-Physical (Implemented) Components:
+API calls:
+* SubmitJob - create a "Job" entry in a DyanamoDB database which describes a user's request, and place a notification on a queue that the job should be processed
+* GetJobInfo - return job info in a JSON format
+* GetDatasets - get a JSON object describing the datasets available to the user
 
-[[https://github.com/bryantrobbins/baseball/blob/master/docs/img/Architecture-Physical.png]]
+Worker flow (polling in a loop):
+* Retrieve job ID from queue
+* Retrieve job details from DB
+* Call R to execute job steps based on job details
+* Upload job artifacts
+* Update DB to mark job complete
 
-In terms of physical components corresponding to the logical components above:
-* The Website will be hosted on Amazon Web Services, and take advantage of the services offered there.
-* The UI, API, and Worker components will be served as EC2 Container Service (ECS) containers.
-* An AWS S3 bucket will be used for File Storage.
-* An AWS DynamoDB table will be used for Metadata Storage.
+Available job steps:
+* Select data source
+* Group data source columns
+* Filter data source rows
+* Define new columns
+* Configure leaderboard (output column, sort direction)
