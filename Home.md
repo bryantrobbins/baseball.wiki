@@ -1,6 +1,6 @@
 Welcome to the baseball wiki!
 
-[SabermetricsResources](Resources)
+[Sabermetrics Resources](Resources)
 
 [UI](UI)
 
