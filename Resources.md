@@ -6,4 +6,3 @@
 Data sources:
 * [Sean Lahman's Database](http://www.seanlahman.com/baseball-archive/statistics/)
 * [Retrosheet](http://www.retrosheet.org/)
-* 
