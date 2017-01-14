@@ -1,1 +1,1 @@
-* Retrosheet(http://sabr.org/sabermetrics)
+* [SABR's Guide to Sabermetrics](http://sabr.org/sabermetrics)
